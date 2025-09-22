@@ -1,21 +1,28 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import MovieCard from "@/components/MovieCard";
 import { movies, featuredMovie } from "@/data/movies";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Index = () => {
   const { toast } = useToast();
+  const navigate = useNavigate();
+  const { user } = useAuth();
   const [selectedGenre, setSelectedGenre] = useState<string | null>(null);
 
-  const handleBookTicket = (movieTitle?: string) => {
-    toast({
-      title: "Coming Soon!",
-      description: movieTitle 
-        ? `Booking for "${movieTitle}" will be available once you connect Supabase for backend functionality.`
-        : "Ticket booking will be available once you connect Supabase for backend functionality.",
-    });
+  const handleBookTicket = (movieId: string) => {
+    if (!user) {
+      navigate('/login');
+      return;
+    }
+    
+    const movie = movies.find(m => m.id === movieId);
+    if (movie && movie.showtimes.length > 0) {
+      navigate(`/seat-selection/${movieId}?showtime=${movie.showtimes[0].id}`);
+    }
   };
 
   const handleWatchTrailer = () => {
@@ -37,7 +44,7 @@ const Index = () => {
       {/* Hero Section */}
       <HeroSection 
         movie={featuredMovie}
-        onBookTicket={() => handleBookTicket(featuredMovie.title)}
+        onBookTicket={() => handleBookTicket(featuredMovie.id)}
         onWatchTrailer={handleWatchTrailer}
       />
 
@@ -82,7 +89,7 @@ const Index = () => {
               <MovieCard
                 key={movie.id}
                 movie={movie}
-                onBookTicket={() => handleBookTicket(movie.title)}
+                onBookTicket={() => handleBookTicket(movie.id)}
               />
             ))}
           </div>
