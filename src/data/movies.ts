@@ -1,6 +1,15 @@
-import poster1 from "@/assets/movie-poster-1.jpg";
-import poster2 from "@/assets/movie-poster-2.jpg";
-import poster3 from "@/assets/movie-poster-3.jpg";
+import rrrPoster from "@/assets/rrr-poster.jpg";
+import pushpaPoster from "@/assets/pushpa-poster.jpg";
+import baahubali2Poster from "@/assets/baahubali2-poster.jpg";
+import arjunReddyPoster from "@/assets/arjun-reddy-poster.jpg";
+import alaVaikunthapurramuloooPoster from "@/assets/ala-vaikunthapurramuloo-poster.jpg";
+import magadheeraPoster from "@/assets/magadheera-poster.jpg";
+import pokiriPoster from "@/assets/pokiri-poster.jpg";
+import eegaPoster from "@/assets/eega-poster.jpg";
+import fidaaPoster from "@/assets/fidaa-poster.jpg";
+import geethaGovindamPoster from "@/assets/geetha-govindam-poster.jpg";
+import rangasthalamPoster from "@/assets/rangasthalam-poster.jpg";
+import jerseyPoster from "@/assets/jersey-poster.jpg";
 
 export interface Movie {
   id: string;
@@ -34,7 +43,7 @@ export const movies: Movie[] = [
     rating: 9.2,
     duration: "3h 7m",
     releaseDate: "2022-03-25",
-    poster: poster1,
+    poster: rrrPoster,
     trailer: "https://example.com/trailer1",
     description: "A fictional story of two legendary revolutionaries and their journey away from home before they started fighting for their country in 1920s.",
     cast: ["Ram Charan", "Jr NTR", "Alia Bhatt", "Ajay Devgn"],
@@ -64,7 +73,7 @@ export const movies: Movie[] = [
     rating: 8.9,
     duration: "2h 59m",
     releaseDate: "2021-12-17",
-    poster: poster2,
+    poster: pushpaPoster,
     trailer: "https://example.com/trailer2",
     description: "Violence erupts between red sandalwood smugglers and the police charged with bringing down their organization.",
     cast: ["Allu Arjun", "Rashmika Mandanna", "Fahadh Faasil"],
@@ -94,7 +103,7 @@ export const movies: Movie[] = [
     rating: 9.0,
     duration: "2h 47m",
     releaseDate: "2017-04-28",
-    poster: poster3,
+    poster: baahubali2Poster,
     trailer: "https://example.com/trailer3",
     description: "When Shiva, the son of Bahubali, learns about his heritage, he begins to look for answers. His story is juxtaposed with past events that unfolded in the Mahishmati Kingdom.",
     cast: ["Prabhas", "Rana Daggubati", "Anushka Shetty", "Tamannaah"],
@@ -124,7 +133,7 @@ export const movies: Movie[] = [
     rating: 8.1,
     duration: "3h 2m",
     releaseDate: "2017-08-25",
-    poster: poster1,
+    poster: arjunReddyPoster,
     trailer: "https://example.com/trailer4",
     description: "A short-tempered house surgeon gets used to drugs and drinks when his girlfriend is forced to marry another person.",
     cast: ["Vijay Deverakonda", "Shalini Pandey", "Jia Sharma"],
@@ -147,7 +156,7 @@ export const movies: Movie[] = [
     rating: 8.3,
     duration: "2h 45m",
     releaseDate: "2020-01-12",
-    poster: poster2,
+    poster: alaVaikunthapurramuloooPoster,
     trailer: "https://example.com/trailer5",
     description: "After growing up enduring criticism from his father, a young man finds his world shaken upon learning he was switched at birth with a millionaire's son.",
     cast: ["Allu Arjun", "Pooja Hegde", "Tabu", "Jayaram"],
@@ -170,7 +179,7 @@ export const movies: Movie[] = [
     rating: 8.7,
     duration: "2h 39m",
     releaseDate: "2009-07-31",
-    poster: poster3,
+    poster: magadheeraPoster,
     trailer: "https://example.com/trailer6",
     description: "A warrior gets reincarnated 400 years later, after trying to save the princess and the kingdom, who also dies along with him. He then sets back again to fight against all odds and win his love back.",
     cast: ["Ram Charan", "Kajal Aggarwal", "Dev Gill"],
@@ -193,7 +202,7 @@ export const movies: Movie[] = [
     rating: 8.5,
     duration: "2h 44m",
     releaseDate: "2006-04-28",
-    poster: poster1,
+    poster: pokiriPoster,
     trailer: "https://example.com/trailer7",
     description: "Pandu is a killer for hire, and will accept any contract provided the amount is right. The police want him for questioning, while the underworld needs him to silence their opponents.",
     cast: ["Mahesh Babu", "Ileana D'Cruz", "Prakash Raj"],
@@ -216,7 +225,7 @@ export const movies: Movie[] = [
     rating: 8.4,
     duration: "2h 14m",
     releaseDate: "2012-07-06",
-    poster: poster2,
+    poster: eegaPoster,
     trailer: "https://example.com/trailer8",
     description: "Nani loves Bindu but is killed by a jealous Sudeep, who lusts after Bindu. Nani is reborn as a fly and tries to protect Bindu and take revenge on Sudeep.",
     cast: ["Nani", "Samantha Ruth Prabhu", "Sudeep"],
@@ -239,7 +248,7 @@ export const movies: Movie[] = [
     rating: 8.0,
     duration: "2h 28m",
     releaseDate: "2017-07-21",
-    poster: poster3,
+    poster: fidaaPoster,
     trailer: "https://example.com/trailer9",
     description: "Varun falls in love with Bhanu when he helps her and her grandmother. However, he keeps his love a secret when he learns that she is already engaged to someone else.",
     cast: ["Varun Tej", "Sai Pallavi", "Raja Chembolu"],
@@ -262,7 +271,7 @@ export const movies: Movie[] = [
     rating: 7.9,
     duration: "2h 22m",
     releaseDate: "2018-08-15",
-    poster: poster1,
+    poster: geethaGovindamPoster,
     trailer: "https://example.com/trailer10",
     description: "An innocent young lecturer is misunderstood as a pervert and despised by a woman who co-incidentally turns out to be the younger sister of his brother-in-law.",
     cast: ["Vijay Deverakonda", "Rashmika Mandanna", "Subbaraju"],
@@ -285,7 +294,7 @@ export const movies: Movie[] = [
     rating: 8.8,
     duration: "2h 59m",
     releaseDate: "2018-03-30",
-    poster: poster2,
+    poster: rangasthalamPoster,
     trailer: "https://example.com/trailer11",
     description: "The fear of his elder brother's death starts to haunt an innocent, hearing impaired guy after they both join forces to overthrow the unlawful 30 year long regime of their village's president.",
     cast: ["Ram Charan", "Samantha Ruth Prabhu", "Aadhi Pinisetty"],
@@ -308,7 +317,7 @@ export const movies: Movie[] = [
     rating: 8.6,
     duration: "2h 37m",
     releaseDate: "2019-04-19",
-    poster: poster3,
+    poster: jerseyPoster,
     trailer: "https://example.com/trailer12",
     description: "A failed cricketer decides to revive his cricketing career in his late 30s despite everyone being skeptical of his ability to do so.",
     cast: ["Nani", "Shraddha Srinath", "Harish Kalyan"],
