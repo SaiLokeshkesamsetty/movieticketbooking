@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  telugu-cinema-hub:
+    ports:
+      - "8080:80"
+    environment:
+      - NODE_ENV=staging
+    labels:
+      - "traefik.http.routers.cinema-staging.rule=Host(`staging.telugucinemahub.com`)"
