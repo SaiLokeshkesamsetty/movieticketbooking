@@ -1,0 +1,81 @@
+version: '3.8'
+
+services:
+  # Main application service
+  telugu-cinema-hub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: telugu-cinema-hub
+    ports:
+      - "3000:80"
+    environment:
+      - NODE_ENV=production
+    networks:
+      - cinema-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.cinema.rule=Host(`localhost`)"
+      - "traefik.http.services.cinema.loadbalancer.server.port=80"
+
+  # Reverse proxy (optional but recommended for production)
+  traefik:
+    image: traefik:v2.10
+    container_name: traefik
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik.yml:/etc/traefik/traefik.yml:ro
+    networks:
+      - cinema-network
+    restart: unless-stopped
+
+  # Database (if you want to add local development database)
+  postgres:
+    image: postgres:15-alpine
+    container_name: postgres-cinema
+    environment:
+      POSTGRES_DB: cinema_hub
+      POSTGRES_USER: cinema_user
+      POSTGRES_PASSWORD: cinema_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d
+    networks:
+      - cinema-network
+    restart: unless-stopped
+    profiles:
+      - development
+
+  # Redis for caching (optional)
+  redis:
+    image: redis:7-alpine
+    container_name: redis-cinema
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - cinema-network
+    restart: unless-stopped
+    profiles:
+      - development
+
+networks:
+  cinema-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
