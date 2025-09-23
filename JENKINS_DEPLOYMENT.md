@@ -2,71 +2,108 @@
 
 ## Prerequisites
 
-- Jenkins running on port 8080
-- Tomcat running on port 9090
+- Jenkins running on port 8080 (username: admin, password: admin)
+- Tomcat running on port 9090 (username: admin, password: admin)
 - Git repository access
 - Node.js plugin installed in Jenkins
 - Docker plugin installed in Jenkins (optional)
 
-## Part 1: Jenkins Setup
+## 🚀 QUICK START - Complete Deployment Steps
 
-### Step 1: Install Required Jenkins Plugins
+### Step 1: Access Jenkins (http://localhost:8080)
+1. Login with username: **admin** / password: **admin**
+2. If first time, complete initial setup wizard
 
-1. Go to Jenkins Dashboard → Manage Jenkins → Manage Plugins
-2. Install these plugins:
+### Step 2: Install Required Jenkins Plugins
+1. Go to **Manage Jenkins → Manage Plugins → Available**
+2. Search and install these plugins:
    - **NodeJS Plugin**
    - **Git Plugin** 
    - **Pipeline Plugin**
    - **Publish Over SSH** (for Tomcat deployment)
-   - **Docker Plugin** (if using Docker)
+   - **Email Extension Plugin** (for notifications)
 
-### Step 2: Configure NodeJS in Jenkins
-
-1. Go to Manage Jenkins → Global Tool Configuration
-2. Add NodeJS installation:
+### Step 3: Configure NodeJS in Jenkins
+1. Go to **Manage Jenkins → Global Tool Configuration**
+2. Scroll to **NodeJS** section → **Add NodeJS**
    - Name: `NodeJS-18`
-   - Version: `NodeJS 18.x.x`
-   - Check "Install automatically"
+   - Version: Select `NodeJS 18.x.x` or higher
+   - Check **"Install automatically"**
+3. Click **Save**
 
-### Step 3: Configure SSH for Tomcat Server
-
-1. Go to Manage Jenkins → Configure System
-2. Find "Publish over SSH" section
-3. Add SSH Server:
-   - Name: `TomcatServer`
-   - Hostname: `localhost` (or your Tomcat server IP)
-   - Username: Your server username
-   - Password/Key: Your server credentials
-   - Remote Directory: `/opt/tomcat/webapps/` (or your Tomcat webapps path)
-
-## Part 2: Create Jenkins Pipeline Job
-
-### Step 1: Create New Pipeline Job
-
-1. Jenkins Dashboard → New Item
+### Step 4: Create Jenkins Pipeline Job
+1. Go to **Jenkins Dashboard → New Item**
 2. Enter name: `Telugu-Cinema-Hub-Pipeline`
-3. Select "Pipeline" → OK
+3. Select **Pipeline** → Click **OK**
+4. In **Pipeline** section:
+   - Definition: **Pipeline script from SCM**
+   - SCM: **Git**
+   - Repository URL: `your-git-repo-url`
+   - Branch: `main` or `master`
+   - Script Path: `Jenkinsfile`
+5. Click **Save**
 
-### Step 2: Configure Pipeline
-
-**General Settings:**
-- Check "GitHub project" and add your repo URL
-- Check "Poll SCM" with schedule: `H/5 * * * *` (every 5 minutes)
-
-**Pipeline Script:**
-Copy the Jenkinsfile content (see below)
-
-## Part 3: Tomcat Configuration
-
-### Step 1: Prepare Tomcat for React App
-
-1. **Create webapp directory:**
+### Step 5: Prepare Tomcat Server
+1. **Access Tomcat Manager** (http://localhost:9090/manager)
+   - Login: **admin** / **admin**
+2. **Create deployment directory**:
 ```bash
+# Create directory (run in terminal/command prompt)
+mkdir C:\apache-tomcat\webapps\cinema-hub
+# OR for Linux/Mac
 sudo mkdir -p /opt/tomcat/webapps/cinema-hub
 ```
 
-2. **Set permissions:**
+### Step 6: Run First Deployment
+1. **Build React App Manually** (to test):
 ```bash
+# In your project directory
+npm install
+npm run build
+```
+
+2. **Copy build files to Tomcat**:
+```bash
+# Windows
+xcopy /E /I dist\* C:\apache-tomcat\webapps\cinema-hub\
+copy web.xml C:\apache-tomcat\webapps\cinema-hub\WEB-INF\
+
+# Linux/Mac
+sudo cp -r dist/* /opt/tomcat/webapps/cinema-hub/
+sudo cp web.xml /opt/tomcat/webapps/cinema-hub/WEB-INF/
+```
+
+3. **Test Access**: http://localhost:9090/cinema-hub
+
+### Step 7: Run Jenkins Pipeline
+1. Go to **Jenkins Dashboard → Telugu-Cinema-Hub-Pipeline**
+2. Click **Build Now**
+3. Monitor build in **Console Output**
+4. After successful build, access: http://localhost:9090/cinema-hub
+
+## 📋 Detailed Configuration
+
+### Tomcat Configuration (admin/admin)
+
+#### Step 1: Configure Tomcat Users
+Edit `tomcat-users.xml` file:
+```xml
+<!-- Add to conf/tomcat-users.xml -->
+<tomcat-users>
+  <role rolename="manager-gui"/>
+  <role rolename="admin-gui"/>
+  <user username="admin" password="admin" roles="manager-gui,admin-gui"/>
+</tomcat-users>
+```
+
+#### Step 2: Create React App Directory Structure
+```bash
+# Windows
+mkdir C:\apache-tomcat\webapps\cinema-hub
+mkdir C:\apache-tomcat\webapps\cinema-hub\WEB-INF
+
+# Linux/Mac
+sudo mkdir -p /opt/tomcat/webapps/cinema-hub/WEB-INF
 sudo chown -R tomcat:tomcat /opt/tomcat/webapps/cinema-hub
 sudo chmod -R 755 /opt/tomcat/webapps/cinema-hub
 ```
