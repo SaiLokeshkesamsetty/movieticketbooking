@@ -86,7 +86,7 @@ const HeroSection = ({ movie, onBookTicket, onWatchTrailer }: HeroSectionProps) 
             <p className="text-sm text-muted-foreground">
               Tickets from{" "}
               <span className="text-2xl font-bold text-primary">
-                ${Math.min(...movie.showtimes.map(s => s.price))}
+                ₹{Math.min(...movie.showtimes.map(s => s.price))}
               </span>
             </p>
           </div>

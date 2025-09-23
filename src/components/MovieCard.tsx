@@ -71,7 +71,7 @@ const MovieCard = ({ movie, onBookTicket }: MovieCardProps) => {
           <div className="text-sm">
             <span className="text-muted-foreground">From </span>
             <span className="text-lg font-bold text-primary">
-              ${Math.min(...movie.showtimes.map(s => s.price))}
+              ₹{Math.min(...movie.showtimes.map(s => s.price))}
             </span>
           </div>
           

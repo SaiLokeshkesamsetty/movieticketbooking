@@ -36,14 +36,14 @@ const Header = () => {
           <div className="flex items-center space-x-2">
             <Film className="h-8 w-8 text-primary" />
             <h1 className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent">
-              CinemaBook
+              TeluguCinemaHub
             </h1>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             <a href="/" className="text-foreground hover:text-primary transition-colors">
-              Movies
+              Telugu Movies
             </a>
             <a href="/theaters" className="text-muted-foreground hover:text-primary transition-colors">
               Theaters
@@ -61,7 +61,7 @@ const Header = () => {
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Search movies, theaters..."
+                placeholder="Search Telugu movies, theaters..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 w-64 bg-muted/50"
@@ -121,7 +121,7 @@ const Header = () => {
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
-                  placeholder="Search movies, theaters..."
+                  placeholder="Search Telugu movies, theaters..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="pl-10 bg-muted/50"
@@ -131,7 +131,7 @@ const Header = () => {
               {/* Mobile Navigation */}
               <nav className="flex flex-col space-y-2">
                 <a href="/" className="text-foreground hover:text-primary py-2">
-                  Movies
+                  Telugu Movies
                 </a>
                 <a href="/theaters" className="text-muted-foreground hover:text-primary py-2">
                   Theaters

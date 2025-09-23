@@ -52,8 +52,8 @@ const Index = () => {
       <section className="py-16 px-4">
         <div className="container mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-foreground mb-4">Now Showing</h2>
-            <p className="text-xl text-muted-foreground">Book your tickets for the latest movies</p>
+            <h2 className="text-4xl font-bold text-foreground mb-4">Telugu Movies</h2>
+            <p className="text-xl text-muted-foreground">Book your tickets for the best Telugu movies</p>
           </div>
 
           {/* Genre Filter */}
@@ -101,17 +101,17 @@ const Index = () => {
         <div className="container mx-auto px-4 text-center">
           <div className="flex items-center justify-center space-x-2 mb-4">
             <div className="w-8 h-8 bg-gradient-primary rounded-full flex items-center justify-center">
-              <span className="text-primary-foreground font-bold">C</span>
+              <span className="text-primary-foreground font-bold">T</span>
             </div>
             <h3 className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent">
-              CinemaBook
+              TeluguCinemaHub
             </h3>
           </div>
           <p className="text-muted-foreground mb-4">
-            Your premier destination for movie ticket booking
+            Student Project - Telugu Movie Booking System
           </p>
           <p className="text-sm text-muted-foreground">
-            © 2024 CinemaBook. All rights reserved.
+            Made with ❤️ for Telugu movie lovers • 2024
           </p>
         </div>
       </footer>
