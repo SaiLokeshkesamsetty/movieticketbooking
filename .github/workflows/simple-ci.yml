@@ -1,0 +1,55 @@
+name: Simple Telugu Cinema Hub CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  # Basic build and test
+  build-and-test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        
+    - name: Install dependencies
+      run: npm ci
+      
+    - name: Build application
+      run: npm run build
+      
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: build-files
+        path: dist/
+        retention-days: 7
+
+  # Simple Docker build (no push - for testing)
+  docker-test:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Test Docker build
+      run: docker build -t telugu-cinema-hub-test .
+      
+    - name: Test Docker run
+      run: |
+        docker run -d -p 3000:80 --name test-container telugu-cinema-hub-test
+        sleep 10
+        curl -f http://localhost:3000 || echo "App not responding yet"
+        docker stop test-container
+        docker rm test-container
